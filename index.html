@@ -115,6 +115,25 @@
         window.dataLayer.push({ event: 'lead_form_submit', form_source: formSource, lead_plan: plan || '' });
       } catch (e) {}
     }
+
+    // Name + phone are mandatory on every lead form. Shows a message under the empty field and stops the submit.
+    function validateLead(form) {
+      var nameEl = form.querySelector('input[name="name"]');
+      var phoneEl = form.querySelector('input[name="phone"]');
+      function setErr(el, msg) {
+        var box = el.parentNode, err = box.querySelector('.field-error');
+        if (msg) {
+          if (!err) { err = document.createElement('span'); err.className = 'field-error'; err.setAttribute('role', 'alert'); box.appendChild(err); }
+          err.textContent = msg; el.classList.add('invalid');
+        } else { if (err) err.remove(); el.classList.remove('invalid'); }
+        if (!el._lvBound) { el._lvBound = true; el.addEventListener('input', function () { setErr(el, ''); }); }
+      }
+      var bad = null;
+      if (!nameEl.value.trim()) { setErr(nameEl, 'Please enter your name.'); bad = bad || nameEl; } else setErr(nameEl, '');
+      if (phoneEl.value.replace(/\D/g, '').length < 9) { setErr(phoneEl, phoneEl.value.trim() ? 'Please enter a valid phone number.' : 'Please enter your phone number.'); bad = bad || phoneEl; } else setErr(phoneEl, '');
+      if (bad) { bad.focus(); return false; }
+      return true;
+    }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
@@ -414,6 +433,8 @@
       box-shadow: 0 0 0 3px rgba(64,199,6,0.18);
     }
     .hero-form__field input.invalid { border-color: #D93025; box-shadow: 0 0 0 3px rgba(217,48,37,0.14); }
+    input.invalid { border-color: #D93025 !important; box-shadow: 0 0 0 3px rgba(217,48,37,0.14) !important; }
+    .field-error { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.3; color: #D93025; font-weight: 500; }
     .hero-form__submit {
       width: 100%; margin-top: 6px; cursor: pointer; border: none;
       background: var(--green); color: var(--white);
@@ -1714,7 +1735,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </button>
     </div>
     <div class="lead-modal__body">
-      <form class="lead-modal__form" id="lead-modal-form">
+      <form class="lead-modal__form" id="lead-modal-form" novalidate>
         <div class="lead-modal__field">
           <label for="lm-name">Name</label>
           <input type="text" id="lm-name" name="name" placeholder="Ahmad Razif" autocomplete="name" required />
@@ -2116,6 +2137,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Form → WA on submit (replace with real endpoint later)
   document.getElementById('enquiry-form').addEventListener('submit', e => {
     e.preventDefault();
+    if (!validateLead(e.target)) return;
     const name    = document.getElementById('f-name').value.trim();
     const phone   = document.getElementById('f-phone').value.trim();
     const address = document.getElementById('f-address').value.trim();
@@ -2147,13 +2169,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (!validateLead(form)) return;
       const name  = nameEl.value.trim();
       const phone = phoneEl.value.trim();
-      const digits = phone.replace(/\D/g, '');
-      let bad = null;
-      if (!name)               { nameEl.classList.add('invalid');  bad = bad || nameEl; }
-      if (digits.length < 9)   { phoneEl.classList.add('invalid'); bad = bad || phoneEl; }
-      if (bad) { bad.focus(); return; }
 
       const plan    = document.getElementById('hf-plan');
       const planTxt = plan.options[plan.selectedIndex].text;
@@ -2216,6 +2234,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (!validateLead(form)) return;
       const name  = document.getElementById('lm-name').value.trim();
       const phone = document.getElementById('lm-phone').value.trim();
       const plan  = document.getElementById('lm-plan');
