@@ -109,10 +109,10 @@
     // form_source tells you which form produced the lead. No name/phone is sent
     // to GTM on purpose (keeps personal data out of analytics).
     // ═══════════════════════════════════════════
-    function trackLead(formSource, plan) {
+    function trackLead(formSource, plan, trigger) {
       try {
         window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'lead_form_submit', form_source: formSource, lead_plan: plan || '' });
+        window.dataLayer.push({ event: 'lead_form_submit', form_source: formSource, lead_plan: plan || '', lead_trigger: trigger || '' });
       } catch (e) {}
     }
 
@@ -1304,7 +1304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </a>
           <a href="#" class="btn--ghost" id="hero-wa">
             <svg viewBox="0 0 20 20" class="wa-icon" xmlns="http://www.w3.org/2000/svg"><path transform="translate(2,2)" fill="currentColor" d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.588-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.1-.445-1.076-.61-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.652 0 .975.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.99.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.337-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-            WhatsApp Now
+            Get a Free Callback
           </a>
         </div>
         <div class="hero__trust">
@@ -1483,9 +1483,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="addon-modal__list" id="addon-modal-list"></div>
     <div class="addon-modal__foot">
-      <a href="#" class="addon-modal__cta" id="addon-modal-cta" target="_blank" rel="noopener">
+      <a href="#" class="addon-modal__cta" id="addon-modal-cta">
         <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.588-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.1-.445-1.076-.61-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.652 0 .975.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.99.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.337-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-        <span id="addon-modal-cta-label">Continue on WhatsApp</span>
+        <span id="addon-modal-cta-label">Continue</span>
       </a>
       <p class="addon-modal__note">We'll confirm final pricing and availability with you on WhatsApp.</p>
     </div>
@@ -1643,12 +1643,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="contact__inner">
       <div>
         <h2 class="contact__title">Ready to get connected?</h2>
-        <p class="contact__sub">WhatsApp us for the fastest response. Most enquiries are handled within the hour. Or fill the form and we'll follow up by the next business day.</p>
+        <p class="contact__sub">Leave your details and we'll follow up on WhatsApp. Most enquiries are handled within the hour. Or fill the form below and we'll follow up by the next business day.</p>
         <a href="#" class="contact__wa" id="contact-wa">
           <svg viewBox="0 0 20 20" class="wa-icon" xmlns="http://www.w3.org/2000/svg"><path transform="translate(2,2)" fill="currentColor" d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.588-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.1-.445-1.076-.61-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.652 0 .975.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.99.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.337-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-          WhatsApp Us
+          Get a Free Callback
         </a>
-        <div class="contact__divider">or use the form</div>
+        <div class="contact__divider">or send a detailed enquiry</div>
       </div>
       <form class="form" id="enquiry-form" novalidate>
         <div class="form__row">
@@ -1718,7 +1718,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <!-- ── FLOATING WA ────────────────────────────────── -->
-<a href="#" class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a href="#" class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Get a free callback">
   <svg viewBox="0 0 16 16" class="wa-float__icon" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.588-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.1-.445-1.076-.61-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.652 0 .975.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.99.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.337-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
 </a>
 
@@ -1792,9 +1792,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   ).join('');
   document.getElementById('ticker-track').innerHTML = tickerHTML + tickerHTML;
 
+  // All "WhatsApp" calls to action now open the lead form first. WhatsApp is offered after the form is submitted.
   ['nav-wa','hero-wa','contact-wa','wa-float','addon-wa'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.href = genericWA;
+    if (!el) return;
+    el.setAttribute('href', '#');
+    el.removeAttribute('target');
+    el.addEventListener('click', e => { e.preventDefault(); window.openLeadForm({ source: id }); });
   });
 
   // Per-plan WhatsApp deep links
@@ -1861,11 +1865,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     text += ` Can you help me?${GOOGLE_TAG}`;
 
-    addonCta.href = waBase + encodeURIComponent(text);
+    addonNote = checked.length ? 'Add-on: ' + checked.map(a => `${a.name} (${a.price})`).join(', ') : '';
     addonCtaLabel.textContent = checked.length
-      ? `Continue with ${checked.length} add-on${checked.length > 1 ? 's' : ''} on WhatsApp`
-      : 'Continue on WhatsApp';
+      ? `Continue with ${checked.length} add-on${checked.length > 1 ? 's' : ''}`
+      : 'Continue';
   }
+  let addonNote = '';
+  addonCta.setAttribute('href', '#');
+  addonCta.removeAttribute('target');
+  addonCta.addEventListener('click', e => {
+    e.preventDefault();
+    closeAddonModal();
+    window.openLeadForm({ plan: addonTier, note: addonNote, source: 'addon_modal' });
+  });
 
   // Refresh the visible add-on cards and heading to match the selected tier
   function renderAddonSection() {
@@ -1910,22 +1922,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (speed === '500' && unit === 'Mbps') { tier = '500'; setAddonTier('500'); }
     if (speed === '1' && unit === 'Gbps')   { tier = '1000'; setAddonTier('1000'); }
 
-    const priceEl = card.querySelector('.plan-card__price');
-    const price = priceEl ? priceEl.textContent.trim() : '';
-    let text = `Hi, I'd like to sign up for the Maxis Home Fibre ${speed}${unit} plan at ${price}/month.`;
-
+    let note = '';
     if (tier) {
       const dropdown = card.querySelector('.addon-dropdown');
       const selectedId = dropdown ? dropdown.dataset.selectedId : '';
       if (selectedId) {
         const a = ADDON_TIERS[tier].find(x => x.id === selectedId);
-        if (a) text += ` I'd also like to add: ${a.name} (${a.price}).`;
+        if (a) note = `Add-on: ${a.name} (${a.price})`;
       }
     }
-    text += ` Can you help me?${GOOGLE_TAG}`;
+    const planValue = unit === 'Gbps' ? String(Number(speed) * 1000) : speed;
 
     e.preventDefault();
-    window.open(waBase + encodeURIComponent(text), '_blank');
+    window.openLeadForm({ plan: planValue, note, source: 'plan_card' });
   });
 
   // Add-on dropdown: open/close + single-select, one per plan card
@@ -1974,14 +1983,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   renderAddonSection();
   renderAddonModalList();
 
-  // Click an add-on card directly → straight to WhatsApp with that add-on + the selected plan
+  // Click an add-on card directly → lead form with that add-on + the selected plan
   addonCards.forEach((card, i) => {
     card.style.cursor = 'pointer';
     card.addEventListener('click', () => {
       const a = ADDONS[i];
       if (!a) return;
-      const text = `Hi, I'd like to sign up for the Maxis Home Fibre ${TIER_LABEL[addonTier]} plan with the ${a.name} add-on (${a.price}). Can you help me?${GOOGLE_TAG}`;
-      window.open(waBase + encodeURIComponent(text), '_blank');
+      window.openLeadForm({ plan: addonTier, note: `Add-on: ${a.name} (${a.price})`, source: 'addon_card' });
     });
   });
 
@@ -2000,11 +2008,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   addonOverlay.addEventListener('click', e => { if (e.target === addonOverlay) closeAddonModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAddonModal(); });
 
-  // Coverage check → WA
+  // Coverage check → lead form
   document.getElementById('coverage-btn').addEventListener('click', () => {
     const val = document.getElementById('coverage-input').value.trim();
     if (!val) { document.getElementById('coverage-input').focus(); return; }
-    window.open(waBase + encodeURIComponent(`Hi, can you check if Maxis fibre covers: ${val}?${GOOGLE_TAG}`), '_blank');
+    window.openLeadForm({ address: val, note: `Coverage check for: ${val}`, source: 'coverage_check' });
   });
   document.getElementById('coverage-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') document.getElementById('coverage-btn').click();
@@ -2075,10 +2083,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
         ` : ''}
-        <a href="${waBase + encodeURIComponent(`Hi, I'd like to sign up for the Maxis Home Fibre ${p.speed}${p.unit} plan at ${p.price}/month. Can you help me?${GOOGLE_TAG}`)}"
-           class="plan-card__cta" target="_blank" rel="noopener">
-          ${WA_IMG_BUBBLE} Apply Now
-        </a>
+        <a href="#" class="plan-card__cta">Apply Now</a>
       </article>
     `).join('');
   }
@@ -2214,6 +2219,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     function closeLeadModal() { overlay.classList.remove('open'); }
 
+    // Manual open from any CTA: ignores the "seen" flag, preselects the plan, and carries context
+    // (add-on, address to check, which button was used) into the lead.
+    let ctx = {};
+    window.openLeadForm = function (opts) {
+      ctx = opts || {};
+      markShown();
+      form.classList.remove('hide');
+      thanks.classList.remove('show');
+      form.querySelectorAll('.field-error').forEach(el => el.remove());
+      form.querySelectorAll('input.invalid').forEach(el => el.classList.remove('invalid'));
+      const sel = document.getElementById('lm-plan');
+      if (ctx.plan && sel.querySelector('option[value="' + ctx.plan + '"]')) sel.value = ctx.plan;
+      overlay.classList.add('open');
+    };
+
     // Trigger 1: 15 seconds on page
     const dwellTimer = setTimeout(openLeadModal, 15000);
 
@@ -2242,9 +2262,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // Silently POST into the Google Form → lands in the linked Google Sheet.
       // No-op until GOOGLE_FORM's placeholders (top of file) are replaced with real values.
-      submitToGoogleSheet({ name, phone, plan: planTxt, date: new Date().toLocaleString('en-MY') });
-      sendEmailNotification({ name, phone, plan: planTxt, date: new Date().toLocaleString('en-MY') }, 'Popup (15s / scrolled past plans)');
-      trackLead('popup_form', planTxt);
+      const fields = { name, phone, plan: planTxt, date: new Date().toLocaleString('en-MY') };
+      if (ctx.address) fields.address = ctx.address;
+      if (ctx.note) fields.notes = ctx.note;
+      const src = ctx.source || 'auto';
+      submitToGoogleSheet(fields);
+      sendEmailNotification(fields, ctx.source ? `Button: ${ctx.source}` : 'Popup (15s / scrolled past plans)');
+      trackLead('popup_form', planTxt, src);
 
       form.classList.add('hide');
       thanks.classList.add('show');
@@ -2253,7 +2277,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // Browsers often block this auto-open, so the thanks panel also shows a
       // manual "WhatsApp Us Now" button pointed at the same link, as a fallback
       // and so the customer can jump straight into the chat if they want to.
-      const text = `Hi, I'd like a free coverage & pricing check.\n\nName: ${name}\nPhone: ${phone}\nPlan: ${planTxt}${GOOGLE_TAG}`;
+      const text = `Hi, I'd like a free coverage & pricing check.\n\nName: ${name}\nPhone: ${phone}\nPlan: ${planTxt}${ctx.address ? '\nAddress: ' + ctx.address : ''}${ctx.note ? '\nNotes: ' + ctx.note : ''}${GOOGLE_TAG}`;
       const waLink = waBase + encodeURIComponent(text);
       document.getElementById('lead-modal-wa-cta').href = waLink;
       window.open(waLink, '_blank');
